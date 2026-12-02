@@ -83,12 +83,66 @@ test("unknown routes return 404 with the route list", async () => {
   });
 });
 
-test("the console page renders with the model card and sample chips", async () => {
+test("the inbox page renders the queue, route verdict and draft", async () => {
   await withServer(async (base) => {
     const html = await (await fetch(`${base}/`)).text();
-    assert.match(html, /Support inbox router/);
-    assert.match(html, /Model card/);
-    assert.match(html, /Auto-route gate/);
-    assert.match(html, /class="chip"/);
+    assert.match(html, /Support Ops Console/);
+    assert.match(html, /AUTO-ROUTED|HUMAN REVIEW/);
+    assert.match(html, /Class probabilities/);
+    assert.match(html, /Draft reply/);
+    assert.match(html, /Evidence from this ticket/);
+  });
+});
+
+test("quality page exposes the measured gate curve and confusion matrix", async () => {
+  await withServer(async (base) => {
+    const html = await (await fetch(`${base}/quality`)).text();
+    assert.match(html, /Model comparison/);
+    assert.match(html, /Confidence gate/);
+    assert.match(html, /Confusion matrix/);
+    assert.match(html, /const curve = \[/);
+  });
+});
+
+test("evaluations page reports protocol, ablations and failure gallery", async () => {
+  await withServer(async (base) => {
+    const html = await (await fetch(`${base}/evaluations`)).text();
+    assert.match(html, /5-fold <b>stratified<\/b> split/);
+    assert.match(html, /Ablation/);
+    assert.match(html, /Failure gallery/);
+  });
+});
+
+test("api docs list every route", async () => {
+  await withServer(async (base) => {
+    const html = await (await fetch(`${base}/api-docs`)).text();
+    assert.match(html, /\/api\/triage/);
+    assert.match(html, /\/api\/tickets/);
+    assert.match(html, /\/api\/ticket\/:id/);
+  });
+});
+
+test("tickets endpoint returns scored rows that respect the intent filter", async () => {
+  await withServer(async (base) => {
+    const body = await (await fetch(`${base}/api/tickets?intent=security&limit=5`)).json();
+    assert.equal(body.total, 240);
+    assert.ok(body.tickets.length > 0);
+    for (const ticket of body.tickets) {
+      assert.equal(ticket.route, "security");
+      assert.equal(typeof ticket.confidence, "number");
+      assert.equal(typeof ticket.autoRoute, "boolean");
+    }
+  });
+});
+
+test("ticket detail endpoint returns probabilities, evidence and draft", async () => {
+  await withServer(async (base) => {
+    const body = await (await fetch(`${base}/api/ticket/0`)).json();
+    assert.equal(body.id, 0);
+    assert.ok(Object.keys(body.probs).length === 6);
+    assert.ok(Array.isArray(body.evidence));
+    assert.match(body.draft, /review before sending/);
+    const missing = await fetch(`${base}/api/ticket/99999`);
+    assert.equal(missing.status, 404);
   });
 });

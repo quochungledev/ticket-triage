@@ -7,7 +7,16 @@ runtime dependencies**.
 Built as the front door of an AI support-automation stack: deterministic routing first, so an LLM
 only has to handle the tickets a cheap model is genuinely unsure about.
 
-![Triage console](docs/screenshot.png)
+It ships with a four-page **Support Ops Console** — a routed inbox with per-ticket evidence, a
+quality dashboard with a live confidence-gate slider, an evaluation report, and API docs. All
+server-rendered from the same fitted model the API serves: the dashboard cannot drift from the
+deployment.
+
+![Routed inbox with ticket evidence](docs/inbox.png)
+
+![Quality dashboard with live gate](docs/quality.png)
+
+![Evaluation report](docs/evaluations.png)
 
 ## Results (measured, not asserted)
 
@@ -46,8 +55,7 @@ precision** and escalates the rest to a human — instead of guessing on all of 
 ## Quick start
 
 ```bash
-npm install
-npm start           # http://localhost:3000
+npm start           # http://localhost:3000 — node 22+, no install step
 ```
 
 ```bash
@@ -73,10 +81,19 @@ Useful scripts:
 
 | command | what it does |
 | --- | --- |
-| `npm test` | 40 tests (unit, model, HTTP) |
+| `npm test` | 45 tests (unit, model, HTTP, console pages) |
 | `npm run bench` | full benchmark: 3 models, per-class, confusion matrix, gate table (`--json` for machine output) |
 | `npm run eval` | CI quality gate — fails if accuracy or macro F1 regresses vs `benchmarks/baseline.json` |
 | `npm run typecheck` | `tsc --noEmit` |
+
+### Console pages
+
+| page | what it shows |
+| --- | --- |
+| `/` | routed inbox: filter by intent or gate verdict, search, per-ticket probabilities, evidence tokens, margin, same-intent siblings, draft reply |
+| `/quality` | KPI cards, model ablation, gate table plus a coverage/precision curve, per-intent F1, pooled confusion matrix |
+| `/evaluations` | protocol, calibration, test count, per-fold accuracy, failure gallery with real held-out misses, reproduce commands |
+| `/api-docs` | endpoint table, curl example, helpdesk webhook snippet, live health payload |
 
 ## How a ticket is routed
 
@@ -120,8 +137,13 @@ ticket text
 | method | path | returns |
 | --- | --- | --- |
 | `GET` | `/` | the console (server-rendered, no build step) |
+| `GET` | `/quality` | quality dashboard (HTML) |
+| `GET` | `/evaluations` | evaluation report (HTML) |
+| `GET` | `/api-docs` | API reference (HTML) |
 | `GET` | `/api/health` | model name, ticket count, CV accuracy, gate |
 | `GET` | `/api/eval` | pooled CV metrics: per-class P/R/F1, confusion matrix, gate table, p50/p95 |
+| `GET` | `/api/tickets?intent=&limit=` | scored queue as JSON |
+| `GET` | `/api/ticket/:id` | one scored ticket with probabilities and evidence tokens |
 | `POST` | `/api/triage` | `{ intent, confidence, probs, priority, team, sla, autoRoute, latencyMs, draft }` |
 
 `POST /api/triage` accepts `{ "text": "..." }`, caps bodies at 64 KB, and returns `400` on empty or
@@ -154,8 +176,8 @@ the same file, so swapping in a real export is a one-line change.
 
 - 240 tickets is a demo set; real inboxes drift, and vocabulary shifts seasonally. Next step is a
   weekly re-fit plus a drift check on the gate's coverage.
-- The gate escalates; it does not explain. A per-token contribution view (which bigrams fired) would
-  make reviews faster.
+- Evidence marks are token log-odds, not explanations of intent. They help a reviewer move fast; they
+  are not a reason to trust a route on their own.
 - No multi-label routing yet — a "charged twice *and* login broken" ticket currently lands in the
   top queue only. Priority still escalates correctly, but the second queue is lost.
 - The learnable next step is an LLM fallback for the escalated slice, evaluated on the same harness:
@@ -172,11 +194,11 @@ src/
   eval.ts      per-class metrics, confusion matrix, percentiles, cross-validation, gate coverage
   app.ts       HTTP app (routes, JSON, the fitted model) — testable without listening
   server.ts    thin entry point (PORT, signals)
-  ui.ts        server-rendered console
+  console.ts   the four server-rendered pages: layout, inline SVG charts, no build step
 scripts/
   bench.ts     model comparison + gate table (markdown or --json)
   eval-gate.ts CI regression gate (--update re-pins the baseline)
-test/          40 tests across text, data, models, training, evaluation and HTTP
+test/          45 tests across text, data, models, training, evaluation, HTTP and pages
 ```
 
 ## License
