@@ -1,0 +1,7 @@
+{
+  "tickets": 240,
+  "folds": 5,
+  "accuracy": 0.85,
+  "macroF1": 0.8498,
+  "p95Ms": 0.0079
+}

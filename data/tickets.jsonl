@@ -1,0 +1,240 @@
+{"text":"Why was I charged twice this month?","intent":"billing"}
+{"text":"I need a copy of last month's invoice","intent":"billing"}
+{"text":"The invoice shows the wrong company name","intent":"billing"}
+{"text":"Can I switch my plan from monthly to annual billing?","intent":"billing"}
+{"text":"My card was declined but the charge shows as pending","intent":"billing"}
+{"text":"Where can I download my receipts for taxes?","intent":"billing"}
+{"text":"The total on the invoice doesn't match my plan price","intent":"billing"}
+{"text":"How do I update the payment method on file?","intent":"billing"}
+{"text":"I was billed after I cancelled my subscription","intent":"billing"}
+{"text":"Do you charge VAT for customers in the EU?","intent":"billing"}
+{"text":"I want a refund for last month, the product didn't work","intent":"refund"}
+{"text":"How long does a refund take to show on my card?","intent":"refund"}
+{"text":"Please cancel and refund my annual plan","intent":"refund"}
+{"text":"I was charged after the free trial, can I get my money back?","intent":"refund"}
+{"text":"The refund I requested a week ago still hasn't arrived","intent":"refund"}
+{"text":"Can I get a prorated refund if I downgrade?","intent":"refund"}
+{"text":"I accidentally purchased the wrong plan, need a refund","intent":"refund"}
+{"text":"What is the refund policy for monthly subscriptions?","intent":"refund"}
+{"text":"I need my money back, this is not what I expected","intent":"refund"}
+{"text":"Should I file a chargeback or request a refund?","intent":"refund"}
+{"text":"The dashboard is down and I can't load anything","intent":"technical"}
+{"text":"API returns 500 errors on the search endpoint","intent":"technical"}
+{"text":"Webhook deliveries keep timing out","intent":"technical"}
+{"text":"The app crashes when I upload a large file","intent":"technical"}
+{"text":"SSO login loops back to the login page","intent":"technical"}
+{"text":"Search results are empty even for existing documents","intent":"technical"}
+{"text":"I get a CORS error calling the API from my browser","intent":"technical"}
+{"text":"The integration with Slack stopped sending messages","intent":"technical"}
+{"text":"Exports are failing with a timeout error","intent":"technical"}
+{"text":"Latency is very high since this morning","intent":"technical"}
+{"text":"How do I add a teammate to my workspace?","intent":"account"}
+{"text":"I need to reset my password, I'm locked out","intent":"account"}
+{"text":"Please change the email on my account","intent":"account"}
+{"text":"How do I enable two-factor authentication?","intent":"account"}
+{"text":"I want to delete my account and all data","intent":"account"}
+{"text":"Can I transfer ownership of the workspace?","intent":"account"}
+{"text":"How do I remove a user who left the company?","intent":"account"}
+{"text":"I can't verify my email address","intent":"account"}
+{"text":"How do I merge two accounts?","intent":"account"}
+{"text":"Update the billing contact for our account","intent":"account"}
+{"text":"Do you offer an enterprise plan with SSO?","intent":"sales"}
+{"text":"Can I get a demo for my team of 40?","intent":"sales"}
+{"text":"What is the difference between Pro and Team plans?","intent":"sales"}
+{"text":"Do you have a nonprofit discount?","intent":"sales"}
+{"text":"I would like a quote for 200 seats","intent":"sales"}
+{"text":"Is there a reseller program?","intent":"sales"}
+{"text":"Can we get a trial extension for our pilot?","intent":"sales"}
+{"text":"Do you support on-premise deployment?","intent":"sales"}
+{"text":"What SLA do enterprise customers get?","intent":"sales"}
+{"text":"Can I schedule a call with sales?","intent":"sales"}
+{"text":"I think my account was hacked, there were suspicious logins","intent":"security"}
+{"text":"How is my data encrypted at rest?","intent":"security"}
+{"text":"Do you have a SOC 2 report I can review?","intent":"security"}
+{"text":"We found an exposed API key in our logs","intent":"security"}
+{"text":"Someone requested a password reset I didn't ask for","intent":"security"}
+{"text":"Is your platform GDPR compliant?","intent":"security"}
+{"text":"Where are your data centers located?","intent":"security"}
+{"text":"I received a phishing email pretending to be you","intent":"security"}
+{"text":"Can you help with a security questionnaire?","intent":"security"}
+{"text":"I want to report a vulnerability in your API","intent":"security"}
+{"text":"Invoice INV-2291 is missing our purchase order number","intent":"billing"}
+{"text":"We need to pay by bank transfer instead of credit card","intent":"billing"}
+{"text":"Why did the annual price go up on my renewal invoice?","intent":"billing"}
+{"text":"Please send the invoice to our accounts payable email","intent":"billing"}
+{"text":"I see two pending charges for the same subscription","intent":"billing"}
+{"text":"Our finance team needs a PDF invoice with the tax ID","intent":"billing"}
+{"text":"The receipt email never arrived after the payment","intent":"billing"}
+{"text":"Can we consolidate three invoices into one monthly bill?","intent":"billing"}
+{"text":"My billing address changed and the tax amount looks wrong","intent":"billing"}
+{"text":"Is the seat count on the invoice correct for this quarter?","intent":"billing"}
+{"text":"I cancelled the plan yesterday, please refund the annual fee","intent":"refund"}
+{"text":"Can I get my money back for the unused months?","intent":"refund"}
+{"text":"Refund request REF-8821 has been pending for ten days","intent":"refund"}
+{"text":"We were double charged and want a refund for the duplicate","intent":"refund"}
+{"text":"Is the setup fee refundable if we cancel within 14 days?","intent":"refund"}
+{"text":"Please reverse the charge, we never used the product","intent":"refund"}
+{"text":"The trial converted to paid without warning, I want a refund","intent":"refund"}
+{"text":"Can you reimburse the amount we paid for the add-on?","intent":"refund"}
+{"text":"My subscription was cancelled but no refund was issued","intent":"refund"}
+{"text":"How do I request a partial refund for one seat?","intent":"refund"}
+{"text":"The webhook signature check started failing after the upgrade","intent":"technical"}
+{"text":"Our API integration returns 401 even with a fresh token","intent":"technical"}
+{"text":"The mobile app freezes on the login screen","intent":"technical"}
+{"text":"Search indexing is delayed by several hours today","intent":"technical"}
+{"text":"Bulk import of 50k rows crashes the job runner","intent":"technical"}
+{"text":"The dashboard charts are blank after the last deploy","intent":"technical"}
+{"text":"Requests to the US region are timing out intermittently","intent":"technical"}
+{"text":"The Cron job stopped firing since midnight","intent":"technical"}
+{"text":"File uploads over 20MB return a 413 error","intent":"technical"}
+{"text":"Our staging environment is returning 502 from the gateway","intent":"technical"}
+{"text":"I can't log in, the password reset link expires instantly","intent":"account"}
+{"text":"Please invite my new colleague to the workspace","intent":"account"}
+{"text":"How do I change the owner of the team workspace?","intent":"account"}
+{"text":"My email verification link keeps saying it is invalid","intent":"account"}
+{"text":"Two-factor codes are not arriving on my phone anymore","intent":"account"}
+{"text":"Please deactivate the account of a former employee","intent":"account"}
+{"text":"I signed up with the wrong email, can you change it?","intent":"account"}
+{"text":"Can one user belong to two workspaces at once?","intent":"account"}
+{"text":"My login is blocked after too many failed attempts","intent":"account"}
+{"text":"How do I enable 2FA for everyone on the team?","intent":"account"}
+{"text":"Can you send pricing for a 500 seat enterprise rollout?","intent":"sales"}
+{"text":"We want a technical demo for our data platform team","intent":"sales"}
+{"text":"Do you have annual contract pricing with a volume discount?","intent":"sales"}
+{"text":"Is there an education or startup discount program?","intent":"sales"}
+{"text":"Our procurement team needs a formal quote before Friday","intent":"sales"}
+{"text":"Do you partner with system integrators or resellers?","intent":"sales"}
+{"text":"Can we extend the pilot evaluation by another month?","intent":"sales"}
+{"text":"Does the enterprise tier include a dedicated success manager?","intent":"sales"}
+{"text":"Can we deploy the platform in our own VPC on-premise?","intent":"sales"}
+{"text":"Please book a sales call to discuss the enterprise contract","intent":"sales"}
+{"text":"Someone accessed my account from an unknown country yesterday","intent":"security"}
+{"text":"I want to report a suspicious login attempt on our workspace","intent":"security"}
+{"text":"How do you rotate API keys after a suspected leak?","intent":"security"}
+{"text":"Do you support customer managed encryption keys?","intent":"security"}
+{"text":"Can you share your latest penetration test summary?","intent":"security"}
+{"text":"We suspect a phishing campaign impersonating your support","intent":"security"}
+{"text":"Is the platform compliant with GDPR data residency rules?","intent":"security"}
+{"text":"Please provide your SOC 2 Type II certificate for audit","intent":"security"}
+{"text":"Our scanner flagged a vulnerability in your webhook handler","intent":"security"}
+{"text":"Which region stores our security audit logs?","intent":"security"}
+{"text":"The charge on my statement is higher than the invoice total","intent":"billing"}
+{"text":"Please resend the invoice for October to our finance inbox","intent":"billing"}
+{"text":"Can I pay the annual invoice in two installments?","intent":"billing"}
+{"text":"Our card expired and the renewal payment failed","intent":"billing"}
+{"text":"I need a receipt with the company VAT number on it","intent":"billing"}
+{"text":"Why does the invoice list a plan we downgraded from?","intent":"billing"}
+{"text":"Please correct the billing email, it goes to a former employee","intent":"billing"}
+{"text":"How is the per seat price calculated on this invoice?","intent":"billing"}
+{"text":"I see an unexpected charge for extra storage this month","intent":"billing"}
+{"text":"Can we get net 30 payment terms on our monthly bill?","intent":"billing"}
+{"text":"The invoice number on the receipt and the PDF do not match","intent":"billing"}
+{"text":"Please switch our subscription payment from card to invoice","intent":"billing"}
+{"text":"Our tax exemption certificate should remove the tax line","intent":"billing"}
+{"text":"The payment receipt shows the old plan name","intent":"billing"}
+{"text":"Can I download all invoices for the past year as a zip?","intent":"billing"}
+{"text":"Why is there a charge when our plan is marked as free?","intent":"billing"}
+{"text":"Please update the PO number on the next invoice","intent":"billing"}
+{"text":"The billing cycle starts on the wrong date for us","intent":"billing"}
+{"text":"We need a single consolidated invoice for all four workspaces","intent":"billing"}
+{"text":"Is the annual discount already applied to this invoice?","intent":"billing"}
+{"text":"Please refund the duplicate charge from the 3rd of March","intent":"refund"}
+{"text":"I want a full refund, the integration never worked for us","intent":"refund"}
+{"text":"Can you reimburse the unused seats after we downsized?","intent":"refund"}
+{"text":"Refund status for order 55120 has not changed in two weeks","intent":"refund"}
+{"text":"We were billed for a plan we cancelled, please refund it","intent":"refund"}
+{"text":"Is the onboarding fee refundable within the first month?","intent":"refund"}
+{"text":"Please reverse the annual renewal, we only wanted monthly","intent":"refund"}
+{"text":"I paid twice by mistake, can I get my money back?","intent":"refund"}
+{"text":"The refund amount is lower than what I paid, why?","intent":"refund"}
+{"text":"How do I cancel and request a prorated refund for the year?","intent":"refund"}
+{"text":"I need a refund for the add-on we never activated","intent":"refund"}
+{"text":"Can I get store credit instead of a refund to my card?","intent":"refund"}
+{"text":"Our refund request was approved but the money never arrived","intent":"refund"}
+{"text":"Please cancel the subscription and refund the remaining months","intent":"refund"}
+{"text":"The trial charged my card, I want a refund for that charge","intent":"refund"}
+{"text":"Is there a restocking fee if I refund the hardware kit?","intent":"refund"}
+{"text":"I cancelled within 24 hours, please refund the full amount","intent":"refund"}
+{"text":"Refund REF-3390 was rejected, can you review it again?","intent":"refund"}
+{"text":"Can you refund the difference after the price drop?","intent":"refund"}
+{"text":"Where is my refund? It has been three weeks already","intent":"refund"}
+{"text":"The API returns 500 on the users endpoint","intent":"technical"}
+{"text":"Our webhook receiver gets duplicate events after a retry","intent":"technical"}
+{"text":"The admin dashboard does not load on Safari","intent":"technical"}
+{"text":"Requests time out after 30 seconds on large exports","intent":"technical"}
+{"text":"The nightly cron job is failing with a database error","intent":"technical"}
+{"text":"Search returns stale results after a document update","intent":"technical"}
+{"text":"The app crashes on launch after the latest update","intent":"technical"}
+{"text":"We get a 502 from the gateway on the reporting service","intent":"technical"}
+{"text":"The Slack integration stopped posting notifications","intent":"technical"}
+{"text":"Latency on the API doubled since the weekend deploy","intent":"technical"}
+{"text":"Uploads over 5MB fail with a 413 error","intent":"technical"}
+{"text":"The mobile app cannot connect to the API on wifi","intent":"technical"}
+{"text":"Webhook signatures fail verification intermittently","intent":"technical"}
+{"text":"The job queue is backed up and nothing is processing","intent":"technical"}
+{"text":"Images are broken on the dashboard after the migration","intent":"technical"}
+{"text":"Our integration gets a CORS error from the browser console","intent":"technical"}
+{"text":"The database connection pool is exhausted under load","intent":"technical"}
+{"text":"The report export returns an empty file","intent":"technical"}
+{"text":"Realtime updates stop arriving after a few minutes","intent":"technical"}
+{"text":"The API rate limit is lower than the documentation says","intent":"technical"}
+{"text":"I forgot my password and the reset email never arrives","intent":"account"}
+{"text":"Please add a new member to our workspace","intent":"account"}
+{"text":"How do I transfer workspace ownership to another admin?","intent":"account"}
+{"text":"The two factor code is rejected every time I log in","intent":"account"}
+{"text":"Please change the login email on my account","intent":"account"}
+{"text":"I need to remove a teammate who left the company","intent":"account"}
+{"text":"My account is locked after several failed login attempts","intent":"account"}
+{"text":"Can a user be a member of two workspaces?","intent":"account"}
+{"text":"The email verification message never reaches my inbox","intent":"account"}
+{"text":"How do I turn on two factor authentication for the team?","intent":"account"}
+{"text":"We need to merge two accounts into one workspace","intent":"account"}
+{"text":"Please delete my account and remove all personal data","intent":"account"}
+{"text":"I want to update the profile name and photo on my account","intent":"account"}
+{"text":"Can I invite a guest user without a paid seat?","intent":"account"}
+{"text":"The password policy is blocking my new password","intent":"account"}
+{"text":"How do I change the workspace URL and name?","intent":"account"}
+{"text":"I cannot sign in with Google, it says the account is unknown","intent":"account"}
+{"text":"Please resend the invitation email to the new teammate","intent":"account"}
+{"text":"Our admin left, how do we regain access to the account?","intent":"account"}
+{"text":"Can I set up single sign on for my account domain?","intent":"account"}
+{"text":"Can we get a demo of the reporting module?","intent":"sales"}
+{"text":"Please send pricing for 25 seats on the team plan","intent":"sales"}
+{"text":"Do you offer a discount for annual prepayment?","intent":"sales"}
+{"text":"I want a quote for the enterprise tier with SSO","intent":"sales"}
+{"text":"We are evaluating vendors, can you join a sales call?","intent":"sales"}
+{"text":"Is there a partner or reseller program we can join?","intent":"sales"}
+{"text":"Can we extend our trial by two more weeks?","intent":"sales"}
+{"text":"Does the enterprise plan include a dedicated contact?","intent":"sales"}
+{"text":"Can your platform be deployed in our own data center?","intent":"sales"}
+{"text":"What is included in the pricing for the growth plan?","intent":"sales"}
+{"text":"Our team grew to 80 people, what is the new price?","intent":"sales"}
+{"text":"Do you have a startup or nonprofit discount?","intent":"sales"}
+{"text":"Please schedule a product demo with our procurement team","intent":"sales"}
+{"text":"We need a formal quote and contract before the quarter ends","intent":"sales"}
+{"text":"What is the difference between the pro and enterprise tiers?","intent":"sales"}
+{"text":"Is there a minimum contract length for the enterprise plan?","intent":"sales"}
+{"text":"Can we buy seats in bulk with a volume discount?","intent":"sales"}
+{"text":"Does the trial include the premium features for evaluation?","intent":"sales"}
+{"text":"I would like to speak with someone about enterprise onboarding","intent":"sales"}
+{"text":"Can we get a custom SLA for the enterprise contract?","intent":"sales"}
+{"text":"We saw suspicious logins from a country we do not operate in","intent":"security"}
+{"text":"I think my credentials leaked, how do I secure the account?","intent":"security"}
+{"text":"Is customer data encrypted in transit and at rest?","intent":"security"}
+{"text":"Please send your SOC 2 report for our vendor review","intent":"security"}
+{"text":"A user reported a phishing page that copies your login","intent":"security"}
+{"text":"We need your data processing agreement for GDPR compliance","intent":"security"}
+{"text":"Our security team wants the results of your last pen test","intent":"security"}
+{"text":"An API key was committed to a public repo, please revoke it","intent":"security"}
+{"text":"Which certifications do you hold for security compliance?","intent":"security"}
+{"text":"We need audit logs for all admin actions for our SIEM","intent":"security"}
+{"text":"Someone changed the workspace settings without authorization","intent":"security"}
+{"text":"How do you handle vulnerability disclosure reports?","intent":"security"}
+{"text":"Can you confirm where our data is stored geographically?","intent":"security"}
+{"text":"We found an unprotected endpoint that exposes user records","intent":"security"}
+{"text":"Does your platform support IP allowlisting for admins?","intent":"security"}
+{"text":"We received a ransom email claiming access to our account","intent":"security"}
+{"text":"Please provide evidence of your access control policy for the audit","intent":"security"}
+{"text":"Can we enforce SSO and disable password login for security?","intent":"security"}
+{"text":"Our legal team needs your subprocessor list for compliance","intent":"security"}
+{"text":"I want to report a cross site scripting flaw in the portal","intent":"security"}

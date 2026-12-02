@@ -1,0 +1,32 @@
+{
+  "name": "triage",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Triage: an offline support-ticket router \u2014 naive Bayes over unigram+bigram counts, rule-based priority and team routing, confidence gating, and a measured eval harness. Zero runtime dependencies.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "node --watch src/server.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "bench": "node scripts/bench.ts",
+    "eval": "node scripts/eval-gate.ts"
+  },
+  "keywords": [
+    "support",
+    "triage",
+    "classification",
+    "naive-bayes",
+    "nlp",
+    "typescript",
+    "machine-learning"
+  ],
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.6.0"
+  }
+}
